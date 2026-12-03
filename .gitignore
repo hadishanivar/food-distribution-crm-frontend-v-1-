@@ -38,3 +38,6 @@ coverage/
 .vscode/*
 !.vscode/extensions.json
 
+
+# build artifacts
+*.tsbuildinfo

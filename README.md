@@ -59,7 +59,9 @@
 
 ## 🖼️ اسکرین‌شات‌ها
 
-همه تصاویر زیر از اجرای واقعی همین پروژه گرفته شده‌اند (Chrome Headless، دسکتاپ ۱۴۴۰px و موبایل ۳۹۰px).
+همه تصاویر زیر از اجرای واقعی همین پروژه در نسخه تولیدی (`next build` + `next start`) گرفته شده‌اند: Chrome Headless، دسکتاپ ۱۴۴۰×۹۰۰ و موبایل ۳۹۰×۸۴۴ با ضریب پیکسل ۲×.
+
+> **نکته درباره نقشه:** ضبط تصاویر در یک محیط ایزوله (بدون دسترسی شبکه به CDN کاشی نقشه) انجام شده است؛ به همین دلیل در نماهای نقشه یک بیس‌مپ سبک به‌جای کاشی‌های زنده‌ی OpenStreetMap دیده می‌شود. با اجرای پروژه روی سیستم متصل به اینترنت، کاشی‌های واقعی OSM بارگذاری می‌شوند.
 
 ### ورود به سامانه
 <img src="docs/screenshots/01-login.jpg" alt="صفحه ورود و انتخاب نقش" width="100%" />
@@ -294,8 +296,8 @@ parmis-crm/
 
 ```bash
 # 1) دریافت کد
-git clone https://github.com/<your-username>/parmis-crm.git
-cd parmis-crm
+git clone https://github.com/hadishanivar/food-distribution-crm-frontend-v-1-.git
+cd food-distribution-crm-frontend-v-1-
 
 # 2) نصب وابستگی‌ها
 npm install
