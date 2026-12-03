@@ -1,0 +1,221 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Vazirmatn", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --color-brand-25: #f4faf6;
+  --color-brand-50: #e8f6ee;
+  --color-brand-100: #cfebdb;
+  --color-brand-200: #a6dbc1;
+  --color-brand-300: #72c3a0;
+  --color-brand-400: #42a780;
+  --color-brand-500: #228a64;
+  --color-brand-600: #147152;
+  --color-brand-700: #0f5a43;
+  --color-brand-800: #0e4837;
+  --color-brand-900: #0b3a2d;
+  --color-brand-950: #06251d;
+
+  --color-ink: #10231c;
+  --color-sand: #f5f4ee;
+
+  --shadow-card: 0 1px 2px rgba(16, 35, 28, 0.05), 0 18px 36px -26px rgba(16, 35, 28, 0.35);
+  --shadow-float: 0 24px 60px -24px rgba(16, 35, 28, 0.45);
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    background-color: var(--color-sand);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+  button,
+  input,
+  select,
+  textarea {
+    font-family: inherit;
+  }
+  ::selection {
+    background: var(--color-brand-200);
+    color: var(--color-brand-900);
+  }
+  *:focus-visible {
+    outline: 2px solid var(--color-brand-500);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-3xl border border-black/5 bg-white shadow-card;
+  }
+  .card-pad {
+    @apply rounded-3xl border border-black/5 bg-white p-5 shadow-card sm:p-6;
+  }
+  .label {
+    @apply mb-1.5 block text-xs font-medium text-slate-500;
+  }
+  .input {
+    @apply w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-ink shadow-sm outline-none transition placeholder:text-slate-400 focus:border-brand-400 focus:ring-4 focus:ring-brand-500/10;
+  }
+  .btn,
+  .btn-primary,
+  .btn-outline,
+  .btn-soft,
+  .btn-danger,
+  .btn-ghost {
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition active:scale-[0.985] disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply bg-brand-600 text-white shadow-[0_10px_22px_-12px_rgba(15,90,67,0.9)] hover:bg-brand-700;
+  }
+  .btn-outline {
+    @apply border border-slate-200 bg-white text-slate-700 hover:border-brand-300 hover:text-brand-700;
+  }
+  .btn-soft {
+    @apply bg-brand-50 text-brand-700 hover:bg-brand-100;
+  }
+  .btn-danger {
+    @apply bg-rose-50 text-rose-600 hover:bg-rose-100;
+  }
+  .btn-ghost {
+    @apply text-slate-600 hover:bg-slate-100;
+  }
+  .badge {
+    @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold;
+  }
+  .chip {
+    @apply inline-flex cursor-pointer items-center gap-2 rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-medium text-slate-600 transition hover:border-brand-300 hover:text-brand-700;
+  }
+  .chip-active {
+    @apply border-brand-600 bg-brand-600 text-white hover:text-white;
+  }
+  .th {
+    @apply whitespace-nowrap px-4 py-3 text-right text-[11px] font-semibold uppercase tracking-wide text-slate-400;
+  }
+  .td {
+    @apply px-4 py-3.5 text-right align-middle text-sm text-slate-700;
+  }
+  .row-hover {
+    @apply transition hover:bg-brand-25/70;
+  }
+  .scroll-thin {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(16, 35, 28, 0.2) transparent;
+  }
+  .scroll-thin::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  .scroll-thin::-webkit-scrollbar-thumb {
+    background: rgba(16, 35, 28, 0.18);
+    border-radius: 99px;
+  }
+}
+
+/* ——— map ——— */
+.leaflet-container {
+  z-index: 0;
+  font-family: var(--font-sans);
+  background:
+    radial-gradient(circle at 30% 20%, #dbe7e1, transparent 60%),
+    linear-gradient(160deg, #e8ece7, #dbe3dc);
+  direction: ltr;
+}
+.leaflet-control-attribution {
+  direction: ltr;
+  font-size: 9px !important;
+  opacity: 0.7;
+}
+.leaflet-bar a {
+  color: var(--color-brand-800) !important;
+}
+.crm-pin-wrap {
+  background: transparent;
+  border: 0;
+}
+.crm-pin {
+  --c: #147152;
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50% 50% 50% 4px;
+  transform: rotate(-45deg);
+  background: var(--c);
+  box-shadow: 0 6px 14px -4px rgba(16, 35, 28, 0.55);
+  border: 2px solid #fff;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  transition: transform 0.15s ease;
+}
+.crm-pin span {
+  transform: rotate(45deg);
+  line-height: 1;
+}
+.crm-pin.is-active {
+  --c: #d97706;
+  transform: rotate(-45deg) scale(1.25);
+  z-index: 500;
+}
+.crm-pin.is-route {
+  --c: #0f5a43;
+}
+.leaflet-marker-icon:hover .crm-pin {
+  transform: rotate(-45deg) scale(1.12);
+}
+
+/* ——— animation ——— */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.rise {
+  animation: rise 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.toast-in {
+  animation: toast-in 0.25s ease-out both;
+}
+
+/* ——— print ——— */
+@media print {
+  body {
+    background: #fff;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-sheet {
+    box-shadow: none !important;
+    border: 0 !important;
+    margin: 0 !important;
+    max-width: 100% !important;
+    padding: 0 !important;
+  }
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+}
