@@ -7,8 +7,8 @@
 ## ۱. راه‌اندازی محیط
 
 ```bash
-git clone https://github.com/<your-username>/parmis-crm.git
-cd parmis-crm
+git clone https://github.com/hadishanivar/food-distribution-crm-frontend-v-1-.git
+cd food-distribution-crm-frontend-v-1-
 npm install
 npm run dev
 ```
